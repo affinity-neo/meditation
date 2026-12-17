@@ -459,25 +459,6 @@
       background: #000;
     }
 
-    /* 인페이지 미니 플레이어 (PiP 폴백) */
-    .stage-wrap.mini-floating {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: min(360px, calc(100vw - 36px));
-      z-index: 60;
-      border-radius: 12px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .stage-wrap.mini-floating .time-readout,
-    .stage-wrap.mini-floating .vol-slider,
-    .stage-wrap.mini-floating #ctrl-shuffle,
-    .stage-wrap.mini-floating #ctrl-repeat {
-      display: none;
-    }
-
     /* 오류 안내 (투명하고 간결하게) */
     .error-overlay {
       position: absolute;
@@ -754,6 +735,217 @@
         padding: 12px 14px;
       }
     }
+
+    /* Refined Light & Salt workspace */
+    :root {
+      --bg: #f5f4ef;
+      --surface: #fffefa;
+      --surface-hover: #f3f2eb;
+      --surface-active: #e8eee2;
+      --border: #e6e4da;
+      --text: #252920;
+      --text-muted: #76796f;
+      --accent: #657b54;
+      --accent-hover: #526743;
+      --accent-soft: #e8eee2;
+      --wood: #9b8466;
+      --stage-bg: #171a16;
+      --shadow: 0 16px 42px rgba(39, 46, 32, 0.075);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --transition: 180ms ease;
+    }
+    html, body {
+      background: radial-gradient(ellipse at 12% 0%, rgba(222, 229, 211, 0.42), transparent 34rem), var(--bg);
+      color: var(--text);
+    }
+    .header {
+      height: 72px;
+      padding: 0 max(22px, calc((100vw - 1440px) / 2 + 24px));
+      background: rgba(255, 254, 250, 0.88);
+      border-bottom: 1px solid rgba(224, 225, 214, 0.9);
+      box-shadow: 0 4px 20px rgba(38, 45, 33, 0.035);
+      backdrop-filter: blur(18px);
+    }
+    .brand { gap: 12px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 12px; background: #667d55;
+      box-shadow: 0 5px 12px rgba(77, 96, 62, 0.18);
+    }
+    .brand-mark svg { width: 14px; height: 14px; }
+    .brand-name { font-size: 1.04rem; letter-spacing: -0.035em; }
+    .brand-tag {
+      padding-left: 12px; border-left: 1px solid #e3e2d9;
+      font-size: 0.74rem; letter-spacing: 0.08em; color: #92836d;
+    }
+    .pill-btn {
+      height: 40px; padding: 0 15px; border-radius: 13px;
+      border-color: #e5e4da; background: #fffefa; color: #60675a;
+      font-weight: 600; box-shadow: 0 2px 5px rgba(34, 40, 30, 0.025);
+    }
+    .pill-btn:hover { background: #f3f4ed; border-color: #d7ddcd; color: #394632; }
+    .pill-btn.active { background: #e9eee3; border-color: #d5dfca; color: #4f6541; }
+    .workspace {
+      max-width: 1480px; padding: 28px 26px 52px;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 356px);
+      gap: 24px;
+    }
+    .primary-col { gap: 16px; }
+    .stage-wrap {
+      border-radius: 24px; border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 20px 48px rgba(26,31,23,0.13); background: #171a16;
+    }
+    .yt-controls {
+      padding: 46px 18px 14px; gap: 9px;
+      background: linear-gradient(to top, rgba(0,0,0,0.86), rgba(0,0,0,0.35) 60%, transparent);
+    }
+    .scrub-slider { height: 5px; }
+    .scrub-slider:hover { height: 7px; }
+    .ctrl-bar { gap: 12px; }
+    .ctrl-left, .ctrl-right { gap: 5px; }
+    .ctrl-btn {
+      min-width: 40px; height: 40px; border-radius: 11px;
+      color: rgba(255,255,255,0.95);
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.16); }
+    #ctrl-play {
+      min-width: 44px; width: 44px; height: 44px; border-radius: 14px;
+      background: rgba(133,159,111,0.96); color: #fff;
+    }
+    #ctrl-play:hover { background: #91aa7b; }
+    .ctrl-btn.active { color: #c5dfa9; }
+    .time-readout { font-size: 0.76rem; color: rgba(255,255,255,0.84); }
+    .vol-slider { width: 76px; }
+    .video-info {
+      padding: 18px 20px; border-radius: 20px;
+      border: 1px solid #e7e5dc; background: rgba(255,254,250,0.94);
+      box-shadow: 0 8px 24px rgba(39,46,32,0.045);
+    }
+    .video-title { font-size: 1.08rem; font-weight: 750; letter-spacing: -0.03em; }
+    .video-meta { margin-top: 5px; color: #85877e; font-size: 0.8rem; }
+    .info-actions, .playlist-tools { display: none; }
+    .playlist-panel {
+      position: sticky; top: 88px; max-height: calc(100vh - 112px);
+      border-radius: 20px; border: 1px solid #e7e5dc;
+      background: rgba(255,254,250,0.96);
+      box-shadow: 0 12px 34px rgba(39,46,32,0.055);
+    }
+    .playlist-header {
+      padding: 18px 18px 15px; gap: 8px;
+      background: linear-gradient(180deg, #fffefa, #fbfaf5);
+      border-bottom-color: #eeece4;
+    }
+    .playlist-heading h2 { font-size: 0.98rem; letter-spacing: -0.025em; }
+    .playlist-count {
+      padding: 4px 9px; border-radius: 999px; background: #f0f1e9;
+      color: #68745c; font-size: 0.72rem; font-weight: 650;
+    }
+    .playlist-items { padding: 9px; gap: 4px; overscroll-behavior: contain; }
+    .track-item {
+      min-height: 56px; padding: 10px 12px; border-radius: 13px; gap: 12px;
+    }
+    .track-item:hover { background: #f4f4ed; }
+    .track-item.active { background: #eaf0e4; box-shadow: inset 0 0 0 1px #dce6d2; }
+    .track-idx {
+      width: 26px; height: 26px; display: inline-flex; align-items: center;
+      justify-content: center; border-radius: 9px; background: #f2f1ea;
+      color: #88897f; font-size: 0.72rem; font-weight: 650;
+    }
+    .track-item.active .track-idx { background: #dce7d2; color: #4f6541; }
+    .track-name { font-size: 0.84rem; line-height: 1.45; }
+    .toast {
+      bottom: max(22px, env(safe-area-inset-bottom)); padding: 11px 17px;
+      border-radius: 14px; background: rgba(34,39,31,0.94);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16); font-size: 0.82rem;
+    }
+    .pip-help-overlay {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 22px;
+      background: rgba(28,34,26,0.48); backdrop-filter: blur(8px);
+    }
+    .pip-help-overlay.visible { display: flex; }
+    .pip-help-card {
+      width: min(100%, 480px); padding: 26px;
+      border: 1px solid rgba(255,255,255,0.7); border-radius: 22px;
+      background: #fffefa; box-shadow: 0 26px 72px rgba(15,20,13,0.24);
+    }
+    .pip-help-kicker {
+      margin-bottom: 10px; color: #718660; font-size: 0.72rem;
+      font-weight: 750; letter-spacing: 0.11em; text-transform: uppercase;
+    }
+    .pip-help-card h2 {
+      margin-bottom: 13px; color: #292e25; font-size: 1.22rem;
+      line-height: 1.35; letter-spacing: -0.035em;
+    }
+    .pip-help-card p { margin-top: 9px; color: #686d62; font-size: 0.88rem; line-height: 1.7; }
+    .pip-help-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pip-help-actions .btn-primary, .pip-help-actions .btn-ghost {
+      min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 16px; border-radius: 12px; text-decoration: none; font-size: 0.84rem;
+      font-weight: 650;
+    }
+    .pip-help-actions .btn-primary { background: #657b54; }
+    .pip-help-actions .btn-ghost {
+      border: 1px solid #e2e3d9; background: #fffefa; color: #62685b;
+    }
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0,1fr); max-width: 900px;
+        gap: 18px; padding: 20px 20px 40px;
+      }
+      .playlist-panel { position: static; max-height: 420px; }
+    }
+    @media (max-width: 620px) {
+      .header { height: 64px; padding: 0 14px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
+      .brand-name { font-size: 0.94rem; }
+      .brand-tag { display: none; }
+      .header-actions { gap: 6px; }
+      .pill-btn { height: 36px; padding: 0 10px; font-size: 0.74rem; }
+      .workspace { padding: 14px 12px 32px; gap: 14px; }
+      .primary-col { gap: 12px; }
+      .stage-wrap { border-radius: 17px; }
+      .yt-controls { padding: 32px 8px 8px; gap: 5px; }
+      .ctrl-bar { gap: 3px; }
+      .ctrl-left, .ctrl-right { gap: 0; }
+      .ctrl-btn {
+        min-width: 34px; width: 34px; height: 36px;
+        padding: 0 4px; border-radius: 9px;
+      }
+      #ctrl-play {
+        min-width: 38px; width: 38px; height: 38px; border-radius: 11px;
+      }
+      .vol-group, .time-readout,
+      .ctrl-right #ctrl-shuffle, .ctrl-right #ctrl-repeat { display: none; }
+      .scrub-slider { height: 5px; }
+      .video-info { padding: 14px 15px; border-radius: 16px; }
+      .video-title { font-size: 0.94rem; }
+      .video-meta { font-size: 0.75rem; }
+      .info-actions { display: flex; width: 100%; margin-top: 6px; }
+      .info-actions .pill-btn { flex: 1; justify-content: center; }
+      .info-actions #info-pip-btn { display: none; }
+      .playlist-panel { border-radius: 17px; max-height: 380px; }
+      .playlist-header { padding: 15px; }
+      .track-item { min-height: 54px; }
+      .pip-help-card { padding: 22px 19px; border-radius: 18px; }
+      .pip-help-card h2 { font-size: 1.1rem; }
+      .pip-help-actions { flex-direction: column; }
+      .pip-help-actions > * { width: 100%; }
+    }
+    @media (pointer: coarse) {
+      .ctrl-btn { min-height: 42px; }
+      .scrub-slider { height: 7px; }
+      .scrub-slider::-webkit-slider-thumb { width: 17px; height: 17px; }
+      .track-item { min-height: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important; transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -917,6 +1109,20 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <div id="pip-help-overlay" class="pip-help-overlay" role="dialog" aria-modal="true" aria-labelledby="pip-help-title" aria-hidden="true">
+    <section class="pip-help-card">
+      <div class="pip-help-kicker">iPad · Picture in Picture</div>
+      <h2 id="pip-help-title">iPad에서는 이 페이지가 시스템 PIP를 직접 띄울 수 없어요</h2>
+      <p>이 페이지는 YouTube iframe으로 영상을 재생합니다. iPad Chrome의 웹페이지 코드에서는 iframe 안쪽 영상 요소를 직접 제어해 iPadOS의 시스템 PIP로 전환할 수 없습니다. 이전 방식은 페이지 안에서만 보이는 미니 창이어서 Chrome을 나가면 함께 사라졌습니다.</p>
+      <p>현재 곡을 YouTube에서 열면, YouTube 플레이어가 제공하는 PIP를 사용할 수 있는 경우 그쪽에서 이어서 재생할 수 있습니다. 단, 음악 콘텐츠 종류와 계정 조건에 따라 YouTube PIP가 제한될 수 있습니다.</p>
+      <div class="pip-help-actions">
+        <a id="open-current-youtube" class="btn-primary" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">현재 곡을 YouTube에서 열기</a>
+        <button id="close-pip-help-btn" class="btn-ghost" type="button">닫기</button>
+      </div>
+    </section>
+  </div>
+
+
   <script>
     // =========================================================================
     // [설정] 재생할 유튜브 재생목록 ID
@@ -937,7 +1143,6 @@
       volume: 80,
       isMuted: false,
       isSeeking: false,
-      isMini: false,
       playlistIds: [],
       titleCache: {},
       currentIndex: 0,
@@ -952,6 +1157,8 @@
 
     let player = null;
     let pipWindow = null;
+    const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
     const el = {
       workspace: document.getElementById('workspace'),
@@ -1003,6 +1210,9 @@
       panelShuffleBtn: document.getElementById('panel-shuffle-btn'),
       panelRepeatBtn: document.getElementById('panel-repeat-btn'),
       toast: document.getElementById('toast'),
+      pipHelpOverlay: document.getElementById('pip-help-overlay'),
+      openCurrentYoutube: document.getElementById('open-current-youtube'),
+      closePipHelpBtn: document.getElementById('close-pip-help-btn'),
     };
 
     function loadPrefs() {
@@ -1047,6 +1257,43 @@
 
     function setSliderFill(input, pct) {
       input.style.setProperty('--progress', `${Math.max(0, Math.min(100, pct))}%`);
+    }
+
+    function updateMediaSession() {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        const data = player && state.isReady && player.getVideoData ? player.getVideoData() : null;
+        const title = (data && data.title) || el.videoTitle.textContent || 'CCM Piano';
+        if (typeof MediaMetadata === 'function') {
+          navigator.mediaSession.metadata = new MediaMetadata({ title, artist: '라이트앤솔트', album: 'CCM Piano' });
+        }
+        navigator.mediaSession.playbackState = state.isPlaying ? 'playing' : 'paused';
+      } catch (_) {}
+    }
+
+    function setupMediaSession() {
+      if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setActionHandler !== 'function') return;
+      const actions = {
+        play: () => { if (!state.isPlaying) togglePlay(); },
+        pause: () => { if (state.isPlaying) togglePlay(); },
+        previoustrack: playPrev,
+        nexttrack: playNext,
+        seekbackward: (details) => {
+          if (player && state.isReady) player.seekTo(Math.max(0, (player.getCurrentTime() || 0) - (details && details.seekOffset || 10)), true);
+        },
+        seekforward: (details) => {
+          if (player && state.isReady) {
+            const duration = player.getDuration() || Infinity;
+            player.seekTo(Math.min(duration, (player.getCurrentTime() || 0) + (details && details.seekOffset || 10)), true);
+          }
+        },
+        seekto: (details) => {
+          if (player && state.isReady && details && Number.isFinite(details.seekTime)) player.seekTo(details.seekTime, true);
+        },
+      };
+      Object.entries(actions).forEach(([action, handler]) => {
+        try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {}
+      });
     }
 
     function showToast(msg) {
@@ -1108,6 +1355,7 @@
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       el.iconFsEnter.style.display = isFs ? 'none' : 'block';
       el.iconFsExit.style.display = isFs ? 'block' : 'none';
+      updateMediaSession();
     }
 
     // 재생 중 컨트롤 자동 숨김 (유튜브와 동일한 동작)
@@ -1314,11 +1562,7 @@
       if (state.isShuffle) {
         state.playedIndices = [state.currentIndex];
       }
-      if (player && state.isReady) {
-        try {
-          player.setShuffle(state.isShuffle);
-        } catch (_) {}
-      }
+      // 셔플 순서는 사이트에서 직접 관리합니다. YouTube 내부 셔플과 중복 적용하지 않습니다.
       savePrefs();
       renderUI();
       showToast(state.isShuffle ? '랜덤(셔플) 재생 켜짐' : '순차 재생으로 전환');
@@ -1393,18 +1637,29 @@
       }
     }
 
-    // PiP 모드 (Document PiP 지원 브라우저: 진짜 항상 위 팝업 창 / 미지원: 미니 플레이어)
+    // 실제 시스템 PIP는 지원하는 브라우저의 Document PiP에서만 실행합니다.
+    // iPad/iPhone의 YouTube iframe은 페이지 스크립트가 내부 video 요소를 제어할 수 없습니다.
+    function showPipHelp() {
+      const data = player && state.isReady && player.getVideoData ? player.getVideoData() : null;
+      const videoId = data && data.video_id;
+      el.openCurrentYoutube.href = videoId
+        ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
+        : `https://www.youtube.com/playlist?list=${encodeURIComponent(PLAYLIST_ID)}`;
+      el.pipHelpOverlay.classList.add('visible');
+      el.pipHelpOverlay.setAttribute('aria-hidden', 'false');
+      el.closePipHelpBtn.focus();
+    }
+
+    function closePipHelp() {
+      el.pipHelpOverlay.classList.remove('visible');
+      el.pipHelpOverlay.setAttribute('aria-hidden', 'true');
+    }
+
     function restoreFromPip() {
-      if (pipWindow && !pipWindow.closed) {
-        pipWindow.close();
-      }
+      if (pipWindow && !pipWindow.closed) pipWindow.close();
       pipWindow = null;
-      el.stageWrap.classList.remove('mini-floating');
       el.pipPlaceholder.classList.remove('visible');
-      if (el.stageWrap.parentNode !== el.stageAnchor) {
-        el.stageAnchor.appendChild(el.stageWrap);
-      }
-      state.isMini = false;
+      if (el.stageWrap.parentNode !== el.stageAnchor) el.stageAnchor.appendChild(el.stageWrap);
     }
 
     async function togglePiP() {
@@ -1413,56 +1668,46 @@
         return;
       }
 
-      if (state.isMini) {
-        restoreFromPip();
-        showToast('기본 크기로 돌아왔습니다');
+      if (isAppleMobile) {
+        showPipHelp();
         return;
       }
 
-      // 1순위: Chrome / Edge / Whale / Arc 의 Document Picture-in-Picture API
-      if ('documentPictureInPicture' in window && window.documentPictureInPicture.requestWindow) {
-        try {
-          const win = await window.documentPictureInPicture.requestWindow({
-            width: 480,
-            height: 270,
-          });
-          pipWindow = win;
-
-          // 스타일 복제
-          for (const styleEl of document.querySelectorAll('style')) {
-            const copy = win.document.createElement('style');
-            copy.textContent = styleEl.textContent;
-            win.document.head.appendChild(copy);
-          }
-          win.document.body.style.margin = '0';
-          win.document.body.style.background = '#000';
-          win.document.body.style.overflow = 'hidden';
-
-          el.stageWrap.style.borderRadius = '0';
-          el.stageWrap.style.height = '100vh';
-          el.stageWrap.style.aspectRatio = 'auto';
-          win.document.body.appendChild(el.stageWrap);
-          el.pipPlaceholder.classList.add('visible');
-
-          win.addEventListener('pagehide', () => {
-            el.stageWrap.style.borderRadius = '';
-            el.stageWrap.style.height = '';
-            el.stageWrap.style.aspectRatio = '';
-            el.pipPlaceholder.classList.remove('visible');
-            el.stageAnchor.appendChild(el.stageWrap);
-            pipWindow = null;
-          });
-          return;
-        } catch (_) {
-          // 권한/환경 제한 시 인페이지 미니 플레이어로 폴백
-        }
+      if (!('documentPictureInPicture' in window) || typeof window.documentPictureInPicture.requestWindow !== 'function') {
+        showToast('이 브라우저에서는 실제 시스템 PIP를 사용할 수 없습니다.');
+        return;
       }
 
-      // 2순위: 브라우저 내 고정 미니 플레이어 (Safari / Firefox / 미리보기 환경)
-      el.stageWrap.classList.add('mini-floating');
-      el.pipPlaceholder.classList.add('visible');
-      state.isMini = true;
-      showToast('미니 플레이어(PiP) 모드로 전환했습니다');
+      try {
+        const win = await window.documentPictureInPicture.requestWindow({ width: 480, height: 270 });
+        pipWindow = win;
+
+        for (const styleEl of document.querySelectorAll('style')) {
+          const copy = win.document.createElement('style');
+          copy.textContent = styleEl.textContent;
+          win.document.head.appendChild(copy);
+        }
+        win.document.body.style.margin = '0';
+        win.document.body.style.background = '#000';
+        win.document.body.style.overflow = 'hidden';
+
+        el.stageWrap.style.borderRadius = '0';
+        el.stageWrap.style.height = '100vh';
+        el.stageWrap.style.aspectRatio = 'auto';
+        win.document.body.appendChild(el.stageWrap);
+        el.pipPlaceholder.classList.add('visible');
+
+        win.addEventListener('pagehide', () => {
+          el.stageWrap.style.borderRadius = '';
+          el.stageWrap.style.height = '';
+          el.stageWrap.style.aspectRatio = '';
+          el.pipPlaceholder.classList.remove('visible');
+          if (el.stageWrap.parentNode !== el.stageAnchor) el.stageAnchor.appendChild(el.stageWrap);
+          pipWindow = null;
+        });
+      } catch (_) {
+        showToast('PIP 창을 열지 못했습니다. 브라우저의 PIP 지원 여부를 확인해 주세요.');
+      }
     }
 
     function showError(code) {
@@ -1527,9 +1772,13 @@
             hideError();
             state.isReady = true;
             try {
+              const playerFrame = player.getIframe();
+              playerFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
+              playerFrame.setAttribute('allowfullscreen', 'true');
+            } catch (_) {}
+            try {
               player.setVolume(state.volume);
               if (state.isMuted) player.mute();
-              player.setShuffle(state.isShuffle);
               applyLoop();
             } catch (_) {}
             syncTrackMeta();
@@ -1612,20 +1861,9 @@
 
     el.lockBtn.addEventListener('click', toggleLock);
 
-    // 화면 잠금 오버레이: 싱글 클릭 재생/일시정지, 더블 클릭 전체화면
-    let clickTimer = null;
-    el.lockShield.addEventListener('click', () => {
-      if (clickTimer) {
-        clearTimeout(clickTimer);
-        clickTimer = null;
-        toggleFullscreen();
-        return;
-      }
-      clickTimer = setTimeout(() => {
-        clickTimer = null;
-        togglePlay(true);
-      }, 220);
-    });
+    // 화면 잠금 상태에서는 한 번 탭하면 바로 재생/일시정지합니다.
+    // 전체화면은 별도 버튼으로 실행해 터치 지연과 오동작을 줄입니다.
+    el.lockShield.addEventListener('click', () => togglePlay(true));
 
     el.ctrlPlay.addEventListener('click', () => togglePlay(false));
     el.ctrlPrev.addEventListener('click', playPrev);
@@ -1640,6 +1878,10 @@
     el.ctrlPip.addEventListener('click', togglePiP);
     el.infoPipBtn.addEventListener('click', togglePiP);
     el.restorePipBtn.addEventListener('click', restoreFromPip);
+    el.closePipHelpBtn.addEventListener('click', closePipHelp);
+    el.pipHelpOverlay.addEventListener('click', (event) => {
+      if (event.target === el.pipHelpOverlay) closePipHelp();
+    });
     el.ctrlFullscreen.addEventListener('click', toggleFullscreen);
 
     el.retryBtn.addEventListener('click', () => {
@@ -1689,6 +1931,10 @@
     document.addEventListener('webkitfullscreenchange', renderUI);
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && el.pipHelpOverlay.classList.contains('visible')) {
+        closePipHelp();
+        return;
+      }
       const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.code === 'Space') {
@@ -1711,6 +1957,7 @@
 
     (function bootstrap() {
       loadPrefs();
+      setupMediaSession();
       setSliderFill(el.progressSlider, 0);
       renderUI();
       loadYouTubeApi();
