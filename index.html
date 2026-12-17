@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CCM Playlist">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -48,6 +49,11 @@ main{max-width:1500px;margin:0 auto}
 .stage-full svg{width:22px;height:22px}
 .stage:fullscreen,.stage:-webkit-full-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;display:grid;place-items:center}
 .stage:fullscreen img,.stage:-webkit-full-screen img{object-fit:contain}
+/* iPad 홈 화면 웹 앱용 전체화면 대체 모드 */
+.stage.immersive{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;display:grid;place-items:center;background:#000;cursor:default}
+.stage.immersive img{width:100%;height:100%;object-fit:contain}
+.stage.immersive .stage-full{top:calc(12px + env(safe-area-inset-top));right:12px}
+body.immersive-open{overflow:hidden;overscroll-behavior:none}
 .spin{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.25)}
 .spin i{width:44px;height:44px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
 .buf .spin{display:grid}@keyframes r{to{transform:rotate(360deg)}}
@@ -237,15 +243,34 @@ setPP();
 const toggle=()=>{if(cur<0)return;a.paused?a.play().catch(()=>{}):a.pause()};
 $('#pp').onclick=$('#miniPP').onclick=e=>{e.stopPropagation();toggle()};
 $('#stage').onclick=e=>{if(e.target.closest('#full'))return;toggle()};
+function isHomeScreenApp(){
+ return window.navigator.standalone===true ||
+  (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+}
+function setImmersive(on){
+ const el=$('#stage');
+ el.classList.toggle('immersive',on);
+ document.body.classList.toggle('immersive-open',on);
+}
 $('#full').onclick=async e=>{
  e.stopPropagation();const el=$('#stage');
+ const nativeActive=!!(document.fullscreenElement||document.webkitFullscreenElement);
+ if(el.classList.contains('immersive')){setImmersive(false);return}
+ if(nativeActive){
+  try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(err){}
+  return;
+ }
+ // iPad 홈 화면 웹 앱은 요소 전체화면 API가 거부될 수 있어 CSS 전체화면을 사용
+ if(isHomeScreenApp()){setImmersive(true);return}
  try{
-  if(document.fullscreenElement||document.webkitFullscreenElement){if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}
-  else if(el.requestFullscreen)await el.requestFullscreen();
+  if(el.requestFullscreen)await el.requestFullscreen();
   else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
-  else toast('이 브라우저에서는 이미지 전체 화면을 지원하지 않아요.');
- }catch(err){toast('전체 화면을 사용할 수 없어요. 브라우저 설정을 확인해 주세요.');}
+  else setImmersive(true);
+ }catch(err){setImmersive(true)}
 };
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#stage').classList.contains('immersive'))setImmersive(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)setImmersive(false)});
+document.addEventListener('webkitfullscreenchange',()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)setImmersive(false)});
 $('#miniTxt').onclick=$('#miniImg').onclick=()=>go(cur);
 const step=d=>{const n=cur+d;if(n>=0&&n<TRACKS.length){wantPlay=true;go(n)}else if(d<0)a.currentTime=0};
 $('#prev').onclick=()=>a.currentTime>5?a.currentTime=0:step(-1);
