@@ -243,34 +243,19 @@ setPP();
 const toggle=()=>{if(cur<0)return;a.paused?a.play().catch(()=>{}):a.pause()};
 $('#pp').onclick=$('#miniPP').onclick=e=>{e.stopPropagation();toggle()};
 $('#stage').onclick=e=>{if(e.target.closest('#full'))return;toggle()};
-function isHomeScreenApp(){
- return window.navigator.standalone===true ||
-  (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
-}
 function setImmersive(on){
  const el=$('#stage');
  el.classList.toggle('immersive',on);
  document.body.classList.toggle('immersive-open',on);
 }
-$('#full').onclick=async e=>{
- e.stopPropagation();const el=$('#stage');
- const nativeActive=!!(document.fullscreenElement||document.webkitFullscreenElement);
- if(el.classList.contains('immersive')){setImmersive(false);return}
- if(nativeActive){
-  try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(err){}
-  return;
- }
- // iPad 홈 화면 웹 앱은 요소 전체화면 API가 거부될 수 있어 CSS 전체화면을 사용
- if(isHomeScreenApp()){setImmersive(true);return}
- try{
-  if(el.requestFullscreen)await el.requestFullscreen();
-  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
-  else setImmersive(true);
- }catch(err){setImmersive(true)}
+$('#full').onclick=e=>{
+ e.stopPropagation();
+ // 홈 화면 앱과 Safari 모두 CSS 몰입형 화면으로 전환해 iPadOS 전체화면 API 의존성을 제거
+ setImmersive(!$('#stage').classList.contains('immersive'));
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#stage').classList.contains('immersive'))setImmersive(false)});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)setImmersive(false)});
-document.addEventListener('webkitfullscreenchange',()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement)setImmersive(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#stage').classList.contains('immersive'))setImmersive(false);
+});
 $('#miniTxt').onclick=$('#miniImg').onclick=()=>go(cur);
 const step=d=>{const n=cur+d;if(n>=0&&n<TRACKS.length){wantPlay=true;go(n)}else if(d<0)a.currentTime=0};
 $('#prev').onclick=()=>a.currentTime>5?a.currentTime=0:step(-1);
