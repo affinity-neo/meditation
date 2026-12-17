@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>라이트앤솔트 · CCM Piano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -736,213 +739,342 @@
       }
     }
 
-    /* Refined Light & Salt workspace */
+    /* YouTube watch-page proportions and typography */
     :root {
-      --bg: #f5f4ef;
-      --surface: #fffefa;
-      --surface-hover: #f3f2eb;
-      --surface-active: #e8eee2;
-      --border: #e6e4da;
-      --text: #252920;
-      --text-muted: #76796f;
-      --accent: #657b54;
-      --accent-hover: #526743;
-      --accent-soft: #e8eee2;
-      --wood: #9b8466;
-      --stage-bg: #171a16;
-      --shadow: 0 16px 42px rgba(39, 46, 32, 0.075);
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --transition: 180ms ease;
+      --bg: #fff;
+      --surface: #fff;
+      --surface-hover: #f2f2f2;
+      --surface-active: #e5e5e5;
+      --border: #e5e5e5;
+      --text: #0f0f0f;
+      --text-muted: #606060;
+      --accent: #0f0f0f;
+      --accent-hover: #272727;
+      --accent-soft: #f2f2f2;
+      --wood: #606060;
+      --stage-bg: #000;
+      --shadow: none;
+      --radius-lg: 12px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --transition: 150ms ease;
     }
+
     html, body {
-      background: radial-gradient(ellipse at 12% 0%, rgba(222, 229, 211, 0.42), transparent 34rem), var(--bg);
-      color: var(--text);
+      min-height: 100%;
+      background: #fff;
+      color: #0f0f0f;
+      font-family: Roboto, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
+
     .header {
-      height: 72px;
-      padding: 0 max(22px, calc((100vw - 1440px) / 2 + 24px));
-      background: rgba(255, 254, 250, 0.88);
-      border-bottom: 1px solid rgba(224, 225, 214, 0.9);
-      box-shadow: 0 4px 20px rgba(38, 45, 33, 0.035);
-      backdrop-filter: blur(18px);
+      height: 56px;
+      padding: 0 24px;
+      background: #fff;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
     }
-    .brand { gap: 12px; }
+
+    .brand { gap: 9px; }
     .brand-mark {
-      width: 36px; height: 36px; border-radius: 12px; background: #667d55;
-      box-shadow: 0 5px 12px rgba(77, 96, 62, 0.18);
+      width: 30px;
+      height: 21px;
+      border-radius: 6px;
+      background: #f03;
+      color: #fff;
+      box-shadow: none;
     }
-    .brand-mark svg { width: 14px; height: 14px; }
-    .brand-name { font-size: 1.04rem; letter-spacing: -0.035em; }
+    .brand-mark svg { width: 13px; height: 13px; }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: #0f0f0f;
+    }
     .brand-tag {
-      padding-left: 12px; border-left: 1px solid #e3e2d9;
-      font-size: 0.74rem; letter-spacing: 0.08em; color: #92836d;
+      padding-left: 11px;
+      margin-left: 2px;
+      border-left: 1px solid #e5e5e5;
+      color: #606060;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
     }
+
+    .header-actions { gap: 8px; }
     .pill-btn {
-      height: 40px; padding: 0 15px; border-radius: 13px;
-      border-color: #e5e4da; background: #fffefa; color: #60675a;
-      font-weight: 600; box-shadow: 0 2px 5px rgba(34, 40, 30, 0.025);
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 18px;
+      background: #f2f2f2;
+      color: #0f0f0f;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: none;
     }
-    .pill-btn:hover { background: #f3f4ed; border-color: #d7ddcd; color: #394632; }
-    .pill-btn.active { background: #e9eee3; border-color: #d5dfca; color: #4f6541; }
-    .workspace {
-      max-width: 1480px; padding: 28px 26px 52px;
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 356px);
-      gap: 24px;
-    }
-    .primary-col { gap: 16px; }
+    .pill-btn:hover { background: #e5e5e5; color: #0f0f0f; }
+    .pill-btn.active { background: #e5e5e5; border: 0; color: #0f0f0f; }
+
+    /* Keep the actual YouTube player controls visible.
+       These custom overlays previously covered the native mobile controls. */
+    .lock-shield, .top-guard, .yt-controls { display: none !important; }
+    #lock-btn { display: none !important; }
     .stage-wrap {
-      border-radius: 24px; border: 1px solid rgba(255,255,255,0.09);
-      box-shadow: 0 20px 48px rgba(26,31,23,0.13); background: #171a16;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: none;
+      user-select: auto;
     }
-    .yt-controls {
-      padding: 46px 18px 14px; gap: 9px;
-      background: linear-gradient(to top, rgba(0,0,0,0.86), rgba(0,0,0,0.35) 60%, transparent);
+    .stage-wrap iframe, .stage-wrap #yt-player {
+      width: 100%;
+      height: 100%;
     }
-    .scrub-slider { height: 5px; }
-    .scrub-slider:hover { height: 7px; }
-    .ctrl-bar { gap: 12px; }
-    .ctrl-left, .ctrl-right { gap: 5px; }
-    .ctrl-btn {
-      min-width: 40px; height: 40px; border-radius: 11px;
-      color: rgba(255,255,255,0.95);
+    .stage-wrap:fullscreen, .stage-wrap:-webkit-full-screen {
+      border-radius: 0;
     }
-    .ctrl-btn:hover { background: rgba(255,255,255,0.16); }
-    #ctrl-play {
-      min-width: 44px; width: 44px; height: 44px; border-radius: 14px;
-      background: rgba(133,159,111,0.96); color: #fff;
+    .stage-anchor { width: 100%; }
+    .pip-placeholder {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      background: #f9f9f9;
+      color: #606060;
+      font-size: 14px;
     }
-    #ctrl-play:hover { background: #91aa7b; }
-    .ctrl-btn.active { color: #c5dfa9; }
-    .time-readout { font-size: 0.76rem; color: rgba(255,255,255,0.84); }
-    .vol-slider { width: 76px; }
+
+    .workspace {
+      width: min(100% - 48px, 1760px);
+      max-width: 1760px;
+      margin: 0 auto;
+      padding: 18px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 402px);
+      gap: 24px;
+      align-items: start;
+    }
+    .workspace.playlist-collapsed { max-width: 1280px; }
+    .primary-col { gap: 14px; min-width: 0; }
+
     .video-info {
-      padding: 18px 20px; border-radius: 20px;
-      border: 1px solid #e7e5dc; background: rgba(255,254,250,0.94);
-      box-shadow: 0 8px 24px rgba(39,46,32,0.045);
+      padding: 10px 0 4px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      gap: 10px;
     }
-    .video-title { font-size: 1.08rem; font-weight: 750; letter-spacing: -0.03em; }
-    .video-meta { margin-top: 5px; color: #85877e; font-size: 0.8rem; }
-    .info-actions, .playlist-tools { display: none; }
+    .video-title {
+      color: #0f0f0f;
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -0.35px;
+      white-space: normal;
+    }
+    .video-meta {
+      margin-top: 7px;
+      color: #606060;
+      font-size: 13px;
+      gap: 7px;
+    }
+    .info-actions { display: flex; align-items: center; gap: 8px; }
+    #info-shuffle-btn, #info-repeat-btn { display: none; }
+    #info-pip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 18px;
+      border: 0;
+      background: #f2f2f2;
+      color: #0f0f0f;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    #info-pip-btn:hover { background: #e5e5e5; }
+
     .playlist-panel {
-      position: sticky; top: 88px; max-height: calc(100vh - 112px);
-      border-radius: 20px; border: 1px solid #e7e5dc;
-      background: rgba(255,254,250,0.96);
-      box-shadow: 0 12px 34px rgba(39,46,32,0.055);
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 88px);
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: none;
+      overflow: hidden;
     }
     .playlist-header {
-      padding: 18px 18px 15px; gap: 8px;
-      background: linear-gradient(180deg, #fffefa, #fbfaf5);
-      border-bottom-color: #eeece4;
+      padding: 14px 14px 12px;
+      gap: 10px;
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
     }
-    .playlist-heading h2 { font-size: 0.98rem; letter-spacing: -0.025em; }
+    .playlist-heading { align-items: center; }
+    .playlist-heading h2 {
+      color: #0f0f0f;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
     .playlist-count {
-      padding: 4px 9px; border-radius: 999px; background: #f0f1e9;
-      color: #68745c; font-size: 0.72rem; font-weight: 650;
+      padding: 0;
+      background: transparent;
+      color: #606060;
+      font-size: 12px;
+      font-weight: 400;
     }
-    .playlist-items { padding: 9px; gap: 4px; overscroll-behavior: contain; }
+    .playlist-tools { display: flex; gap: 6px; }
+    .playlist-tools .pill-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 16px;
+      font-size: 12px;
+    }
+    .playlist-items {
+      min-height: 120px;
+      padding: 8px;
+      gap: 2px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
     .track-item {
-      min-height: 56px; padding: 10px 12px; border-radius: 13px; gap: 12px;
+      width: 100%;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
     }
-    .track-item:hover { background: #f4f4ed; }
-    .track-item.active { background: #eaf0e4; box-shadow: inset 0 0 0 1px #dce6d2; }
+    .track-item:hover { background: #f2f2f2; }
+    .track-item.active { background: #e5e5e5; }
     .track-idx {
-      width: 26px; height: 26px; display: inline-flex; align-items: center;
-      justify-content: center; border-radius: 9px; background: #f2f1ea;
-      color: #88897f; font-size: 0.72rem; font-weight: 650;
+      width: 18px;
+      flex: 0 0 18px;
+      color: #606060;
+      font-size: 12px;
+      text-align: center;
     }
-    .track-item.active .track-idx { background: #dce7d2; color: #4f6541; }
-    .track-name { font-size: 0.84rem; line-height: 1.45; }
+    .track-item.active .track-idx { color: #0f0f0f; font-weight: 600; }
+    .track-thumb {
+      display: block;
+      width: 116px;
+      height: 65px;
+      flex: 0 0 116px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f2f2f2;
+    }
+    .track-details { display: block; min-width: 0; flex: 1; }
+    .track-name {
+      color: #0f0f0f;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .track-item.active .track-name { font-weight: 600; color: #0f0f0f; }
+    .playlist-empty {
+      padding: 24px 14px;
+      color: #606060;
+      font-size: 13px;
+    }
+
     .toast {
-      bottom: max(22px, env(safe-area-inset-bottom)); padding: 11px 17px;
-      border-radius: 14px; background: rgba(34,39,31,0.94);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.16); font-size: 0.82rem;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(15,15,15,0.92);
+      box-shadow: none;
+      color: #fff;
+      font-size: 13px;
     }
-    .pip-help-overlay {
-      position: fixed; inset: 0; z-index: 100; display: none;
-      align-items: center; justify-content: center; padding: 22px;
-      background: rgba(28,34,26,0.48); backdrop-filter: blur(8px);
+
+    .error-overlay {
+      background: rgba(0,0,0,0.92);
+      color: #fff;
     }
-    .pip-help-overlay.visible { display: flex; }
-    .pip-help-card {
-      width: min(100%, 480px); padding: 26px;
-      border: 1px solid rgba(255,255,255,0.7); border-radius: 22px;
-      background: #fffefa; box-shadow: 0 26px 72px rgba(15,20,13,0.24);
+    .btn-primary {
+      padding: 9px 16px;
+      border-radius: 18px;
+      background: #0f0f0f;
+      color: #fff;
     }
-    .pip-help-kicker {
-      margin-bottom: 10px; color: #718660; font-size: 0.72rem;
-      font-weight: 750; letter-spacing: 0.11em; text-transform: uppercase;
+    .btn-primary:hover { background: #272727; }
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
     }
-    .pip-help-card h2 {
-      margin-bottom: 13px; color: #292e25; font-size: 1.22rem;
-      line-height: 1.35; letter-spacing: -0.035em;
-    }
-    .pip-help-card p { margin-top: 9px; color: #686d62; font-size: 0.88rem; line-height: 1.7; }
-    .pip-help-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-    .pip-help-actions .btn-primary, .pip-help-actions .btn-ghost {
-      min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
-      padding: 0 16px; border-radius: 12px; text-decoration: none; font-size: 0.84rem;
-      font-weight: 650;
-    }
-    .pip-help-actions .btn-primary { background: #657b54; }
-    .pip-help-actions .btn-ghost {
-      border: 1px solid #e2e3d9; background: #fffefa; color: #62685b;
-    }
-    @media (max-width: 960px) {
+
+    @media (max-width: 1100px) {
       .workspace {
-        grid-template-columns: minmax(0,1fr); max-width: 900px;
-        gap: 18px; padding: 20px 20px 40px;
+        width: min(100% - 36px, 900px);
+        grid-template-columns: minmax(0,1fr);
+        gap: 20px;
       }
-      .playlist-panel { position: static; max-height: 420px; }
+      .playlist-panel {
+        position: static;
+        max-height: 440px;
+      }
     }
-    @media (max-width: 620px) {
-      .header { height: 64px; padding: 0 14px; }
-      .brand { gap: 9px; }
-      .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
-      .brand-name { font-size: 0.94rem; }
+    @media (max-width: 640px) {
+      .header { height: 56px; padding: 0 14px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 28px; height: 20px; border-radius: 5px; }
+      .brand-name { font-size: 16px; }
       .brand-tag { display: none; }
       .header-actions { gap: 6px; }
-      .pill-btn { height: 36px; padding: 0 10px; font-size: 0.74rem; }
-      .workspace { padding: 14px 12px 32px; gap: 14px; }
-      .primary-col { gap: 12px; }
-      .stage-wrap { border-radius: 17px; }
-      .yt-controls { padding: 32px 8px 8px; gap: 5px; }
-      .ctrl-bar { gap: 3px; }
-      .ctrl-left, .ctrl-right { gap: 0; }
-      .ctrl-btn {
-        min-width: 34px; width: 34px; height: 36px;
-        padding: 0 4px; border-radius: 9px;
+      .header-actions .pill-btn { height: 34px; padding: 0 12px; font-size: 13px; }
+      .workspace {
+        width: 100%;
+        padding: 12px 0 32px;
+        gap: 18px;
       }
-      #ctrl-play {
-        min-width: 38px; width: 38px; height: 38px; border-radius: 11px;
+      .primary-col { gap: 10px; }
+      .stage-wrap { border-radius: 0; }
+      .video-info { padding: 10px 16px 4px; }
+      .video-title { font-size: 18px; }
+      .playlist-panel {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        max-height: 420px;
       }
-      .vol-group, .time-readout,
-      .ctrl-right #ctrl-shuffle, .ctrl-right #ctrl-repeat { display: none; }
-      .scrub-slider { height: 5px; }
-      .video-info { padding: 14px 15px; border-radius: 16px; }
-      .video-title { font-size: 0.94rem; }
-      .video-meta { font-size: 0.75rem; }
-      .info-actions { display: flex; width: 100%; margin-top: 6px; }
-      .info-actions .pill-btn { flex: 1; justify-content: center; }
-      .info-actions #info-pip-btn { display: none; }
-      .playlist-panel { border-radius: 17px; max-height: 380px; }
-      .playlist-header { padding: 15px; }
-      .track-item { min-height: 54px; }
-      .pip-help-card { padding: 22px 19px; border-radius: 18px; }
-      .pip-help-card h2 { font-size: 1.1rem; }
-      .pip-help-actions { flex-direction: column; }
-      .pip-help-actions > * { width: 100%; }
+      .playlist-header { padding: 13px 16px; }
+      .playlist-items { padding: 6px 10px; }
+      .track-item { min-height: 72px; }
+      .track-thumb { width: 112px; height: 63px; flex-basis: 112px; }
+      .info-actions { padding-right: 16px; }
     }
     @media (pointer: coarse) {
-      .ctrl-btn { min-height: 42px; }
-      .scrub-slider { height: 7px; }
-      .scrub-slider::-webkit-slider-thumb { width: 17px; height: 17px; }
-      .track-item { min-height: 58px; }
+      .track-item { min-height: 78px; }
+      .track-item button, .track-item { touch-action: manipulation; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        scroll-behavior: auto !important; transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
 
@@ -1109,19 +1241,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="pip-help-overlay" class="pip-help-overlay" role="dialog" aria-modal="true" aria-labelledby="pip-help-title" aria-hidden="true">
-    <section class="pip-help-card">
-      <div class="pip-help-kicker">iPad · Picture in Picture</div>
-      <h2 id="pip-help-title">iPad에서는 이 페이지가 시스템 PIP를 직접 띄울 수 없어요</h2>
-      <p>이 페이지는 YouTube iframe으로 영상을 재생합니다. iPad Chrome의 웹페이지 코드에서는 iframe 안쪽 영상 요소를 직접 제어해 iPadOS의 시스템 PIP로 전환할 수 없습니다. 이전 방식은 페이지 안에서만 보이는 미니 창이어서 Chrome을 나가면 함께 사라졌습니다.</p>
-      <p>현재 곡을 YouTube에서 열면, YouTube 플레이어가 제공하는 PIP를 사용할 수 있는 경우 그쪽에서 이어서 재생할 수 있습니다. 단, 음악 콘텐츠 종류와 계정 조건에 따라 YouTube PIP가 제한될 수 있습니다.</p>
-      <div class="pip-help-actions">
-        <a id="open-current-youtube" class="btn-primary" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">현재 곡을 YouTube에서 열기</a>
-        <button id="close-pip-help-btn" class="btn-ghost" type="button">닫기</button>
-      </div>
-    </section>
-  </div>
-
 
   <script>
     // =========================================================================
@@ -1143,6 +1262,8 @@
       volume: 80,
       isMuted: false,
       isSeeking: false,
+      randomStartApplied: false,
+      randomStartAttempts: 0,
       playlistIds: [],
       titleCache: {},
       currentIndex: 0,
@@ -1210,9 +1331,6 @@
       panelShuffleBtn: document.getElementById('panel-shuffle-btn'),
       panelRepeatBtn: document.getElementById('panel-repeat-btn'),
       toast: document.getElementById('toast'),
-      pipHelpOverlay: document.getElementById('pip-help-overlay'),
-      openCurrentYoutube: document.getElementById('open-current-youtube'),
-      closePipHelpBtn: document.getElementById('close-pip-help-btn'),
     };
 
     function loadPrefs() {
@@ -1391,12 +1509,23 @@
         idxSpan.className = 'track-idx';
         idxSpan.textContent = i === state.currentIndex && state.isPlaying ? '♪' : String(i + 1);
 
+        const thumb = document.createElement('img');
+        thumb.className = 'track-thumb';
+        thumb.src = `https://i.ytimg.com/vi/${encodeURIComponent(vid)}/mqdefault.jpg`;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+
+        const detail = document.createElement('span');
+        detail.className = 'track-details';
+
         const titleSpan = document.createElement('span');
         titleSpan.className = 'track-name';
         titleSpan.textContent = state.titleCache[vid] || `피아노 트랙 ${i + 1}`;
 
-        btn.appendChild(idxSpan);
-        btn.appendChild(titleSpan);
+        detail.appendChild(titleSpan);
+        btn.appendChild(thumb);
+        btn.appendChild(detail);
         btn.addEventListener('click', () => {
           if (player && state.isReady) {
             try {
@@ -1434,6 +1563,42 @@
           fetchTrackTitle(vid);
         }
       }
+    }
+
+    function cueRandomInitialTrack() {
+      if (!player || !state.isReady || state.randomStartApplied) return;
+
+      let ids = [];
+      try { ids = player.getPlaylist() || []; } catch (_) {}
+
+      if (!Array.isArray(ids) || ids.length === 0) {
+        state.randomStartAttempts += 1;
+        if (state.randomStartAttempts < 20) {
+          setTimeout(cueRandomInitialTrack, 250);
+        }
+        return;
+      }
+
+      state.playlistIds = ids.slice();
+      const randomIndex = Math.floor(Math.random() * ids.length);
+      state.currentIndex = randomIndex;
+      state.playedIndices = [randomIndex];
+      state.historyIndices = [randomIndex];
+      state.randomStartApplied = true;
+
+      try {
+        player.cuePlaylist({
+          listType: 'playlist',
+          list: PLAYLIST_ID,
+          index: randomIndex,
+          startSeconds: 0
+        });
+      } catch (_) {
+        try { player.playVideoAt(randomIndex); } catch (_) {}
+      }
+
+      renderPlaylist();
+      setTimeout(syncTrackMeta, 350);
     }
 
     function syncTrackMeta() {
@@ -1637,24 +1802,6 @@
       }
     }
 
-    // 실제 시스템 PIP는 지원하는 브라우저의 Document PiP에서만 실행합니다.
-    // iPad/iPhone의 YouTube iframe은 페이지 스크립트가 내부 video 요소를 제어할 수 없습니다.
-    function showPipHelp() {
-      const data = player && state.isReady && player.getVideoData ? player.getVideoData() : null;
-      const videoId = data && data.video_id;
-      el.openCurrentYoutube.href = videoId
-        ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
-        : `https://www.youtube.com/playlist?list=${encodeURIComponent(PLAYLIST_ID)}`;
-      el.pipHelpOverlay.classList.add('visible');
-      el.pipHelpOverlay.setAttribute('aria-hidden', 'false');
-      el.closePipHelpBtn.focus();
-    }
-
-    function closePipHelp() {
-      el.pipHelpOverlay.classList.remove('visible');
-      el.pipHelpOverlay.setAttribute('aria-hidden', 'true');
-    }
-
     function restoreFromPip() {
       if (pipWindow && !pipWindow.closed) pipWindow.close();
       pipWindow = null;
@@ -1669,12 +1816,29 @@
       }
 
       if (isAppleMobile) {
-        showPipHelp();
+        // The YouTube iframe is cross-origin, so the page cannot call
+        // requestPictureInPicture() on YouTube's internal video element.
+        // Keep the user on this page and open the native player fullscreen;
+        // iPadOS may then create a system PiP window when the user leaves,
+        // depending on browser/device settings and YouTube content eligibility.
+        const frame = player && state.isReady ? player.getIframe() : null;
+        const requestFullscreen = frame && (frame.requestFullscreen || frame.webkitRequestFullscreen);
+        if (requestFullscreen) {
+          try {
+            const result = requestFullscreen.call(frame);
+            if (result && typeof result.then === 'function') await result;
+            showToast('영상이 전체화면으로 열렸습니다. iPad의 자동 PIP가 지원되면 홈으로 이동할 때 작은 창으로 전환됩니다.');
+          } catch (_) {
+            showToast('영상 안의 전체화면 버튼을 누른 뒤 홈으로 이동해 보세요. PIP는 iPad 설정과 YouTube 콘텐츠 조건에 따라 달라집니다.');
+          }
+        } else {
+          showToast('영상 안의 전체화면 버튼을 누른 뒤 홈으로 이동해 보세요. PIP는 iPad 설정과 YouTube 콘텐츠 조건에 따라 달라집니다.');
+        }
         return;
       }
 
       if (!('documentPictureInPicture' in window) || typeof window.documentPictureInPicture.requestWindow !== 'function') {
-        showToast('이 브라우저에서는 실제 시스템 PIP를 사용할 수 없습니다.');
+        showToast('이 브라우저는 시스템 PIP를 지원하지 않습니다.');
         return;
       }
 
@@ -1748,12 +1912,14 @@
         listType: 'playlist',
         list: PLAYLIST_ID,
         rel: 0,
-        modestbranding: 1,
+        hl: 'ko',
+        color: 'red',
         iv_load_policy: 3,
         playsinline: 1,
-        controls: 0,
-        fs: 0,
-        disablekb: 1,
+        controls: 1,
+        fs: 1,
+        disablekb: 0,
+        autoplay: 0,
         enablejsapi: 1,
       };
 
@@ -1775,13 +1941,15 @@
               const playerFrame = player.getIframe();
               playerFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
               playerFrame.setAttribute('allowfullscreen', 'true');
+              playerFrame.setAttribute('allow', 'picture-in-picture; fullscreen; autoplay; encrypted-media');
+              playerFrame.setAttribute('allowfullscreen', 'true');
             } catch (_) {}
             try {
               player.setVolume(state.volume);
               if (state.isMuted) player.mute();
               applyLoop();
             } catch (_) {}
-            syncTrackMeta();
+            cueRandomInitialTrack();
             startProgressPolling();
             renderUI();
           },
@@ -1878,10 +2046,6 @@
     el.ctrlPip.addEventListener('click', togglePiP);
     el.infoPipBtn.addEventListener('click', togglePiP);
     el.restorePipBtn.addEventListener('click', restoreFromPip);
-    el.closePipHelpBtn.addEventListener('click', closePipHelp);
-    el.pipHelpOverlay.addEventListener('click', (event) => {
-      if (event.target === el.pipHelpOverlay) closePipHelp();
-    });
     el.ctrlFullscreen.addEventListener('click', toggleFullscreen);
 
     el.retryBtn.addEventListener('click', () => {
@@ -1931,10 +2095,6 @@
     document.addEventListener('webkitfullscreenchange', renderUI);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && el.pipHelpOverlay.classList.contains('visible')) {
-        closePipHelp();
-        return;
-      }
       const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.code === 'Space') {
