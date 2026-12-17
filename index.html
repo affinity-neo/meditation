@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>말씀 음원</title>
+<title>CCM Playlist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="말씀 음원">
+<meta name="apple-mobile-web-app-title" content="CCM Playlist">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,13 +37,17 @@ main{max-width:1500px;margin:0 auto}
 .card:hover .thumb img{transform:scale(1.03)}
 .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:500;padding:1px 5px;border-radius:4px}
 .card h3{margin:12px 0 2px;font-size:16px;font-weight:500;line-height:1.4}
-.card p{margin:0;color:var(--fg2);font-size:13px}
+
 .sec{padding:24px 24px 0;font-size:18px;font-weight:500;margin:0}
 /* watch */
 #watch{display:none}.is-watch #watch{display:grid}.is-watch #home{display:none}
 #watch{grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:24px}
 .stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;cursor:pointer}
-.stage img{width:100%;height:100%;object-fit:cover;display:block}
+ .stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage-full{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff}
+.stage-full svg{width:22px;height:22px}
+.stage:fullscreen,.stage:-webkit-full-screen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;display:grid;place-items:center}
+.stage:fullscreen img,.stage:-webkit-full-screen img{object-fit:contain}
 .spin{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.25)}
 .spin i{width:44px;height:44px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
 .buf .spin{display:grid}@keyframes r{to{transform:rotate(360deg)}}
@@ -113,7 +117,7 @@ dialog h2{margin:0;padding:16px 24px 8px;font-size:18px;font-weight:500}
   </section>
   <section id="watch">
     <div class="main">
-      <div class="stage" id="stage"><img id="cover" alt=""><div class="spin"><i></i></div></div>
+      <div class="stage" id="stage"><img id="cover" alt=""><button class="stage-full" id="full" aria-label="이미지 전체 화면" title="이미지 전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button><div class="spin"><i></i></div></div>
       <h1 id="title"></h1>
       <div class="sub" id="meta"></div>
       <div class="chips">
@@ -146,12 +150,16 @@ dialog h2{margin:0;padding:16px 24px 8px;font-size:18px;font-weight:500}
 
 <script>
 /* ===== 설정: 여기만 고치면 돼요 ===== */
-const SITE_TITLE = '말씀 음원';
+const SITE_TITLE = 'CCM Playlist';
 const DIR = '소스/';   // 이미지와 mp3가 들어있는 폴더 이름
 const TRACKS = [
   {id:1, title:'Genesis 28:15', img:'1.png', audio:'1.mp3', dur:4079},
   {id:2, title:'James 1:2-4',  img:'2.png', audio:'2.mp3', dur:3959},
-  {id:3, title:'Micah 7:8',    img:'3.png', audio:'3.mp3', dur:0}
+  {id:3, title:'Micah 7:8',    img:'3.png', audio:'3.mp3', dur:0},
+  {id:4, title:'Jeremiah 31:3', img:'4.png', audio:'4.mp3', dur:0},
+  {id:5, title:'Isaiah 46:4', img:'5.png', audio:'5.mp3', dur:0},
+  {id:6, title:'Revelation 21:3', img:'6.png', audio:'6.mp3', dur:0},
+  {id:7, title:'Nahum 1:7', img:'7.png', audio:'7.mp3', dur:0}
 ];
 const SLEEP = [10,15,30,45,60,90];
 /* ================================== */
@@ -186,9 +194,9 @@ a.volume=.5;volOK=a.volume===.5;a.volume=1;if(!volOK)$('#volBox').style.display=
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
 
 /* 홈 목록 */
-$('#grid').innerHTML=TRACKS.map((t,i)=>`<button class="card" data-i="${i}"><div class="thumb"><img loading="lazy" decoding="async" alt="${t.title}" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><h3>${t.title}</h3><p>${SITE_TITLE}</p></button>`).join('');
+$('#grid').innerHTML=TRACKS.map((t,i)=>`<button class="card" data-i="${i}"><div class="thumb"><img loading="lazy" decoding="async" alt="${t.title}" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><h3>${t.title}</h3></button>`).join('');
 function renderList(){
- $('#list').innerHTML=TRACKS.map((t,i)=>`<button class="item ${i===cur?'cur':''}" data-i="${i}"><div class="thumb"><img loading="lazy" alt="" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><div><b>${t.title}</b><small class="${i===cur?'now':''}">${i===cur?'재생 중':SITE_TITLE}</small></div></button>`).join('');
+ $('#list').innerHTML=TRACKS.map((t,i)=>`<button class="item ${i===cur?'cur':''}" data-i="${i}"><div class="thumb"><img loading="lazy" alt="" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><div><b>${t.title}</b>${i===cur?'<small class="now">재생 중</small>':''}</div></button>`).join('');
  document.querySelectorAll('#list img').forEach(im=>loadImg(im,im.dataset.n));
 }
 document.querySelectorAll('#grid img').forEach(im=>loadImg(im,im.dataset.n));
@@ -210,7 +218,7 @@ function load(i){
  root.classList.add('has-track');
  loadImg($('#cover'),t.img);loadImg($('#miniImg'),t.img);
  $('#title').textContent=$('#wtitle').textContent=$('#miniTitle').textContent=t.title;
- $('#meta').textContent=SITE_TITLE;document.title=t.title+' - '+SITE_TITLE;
+ $('#meta').textContent='';document.title=t.title+' - '+SITE_TITLE;
  $('#tot').textContent=fmt(t.dur);$('#bar').max=t.dur||1;$('#bar').value=0;paint();
  a.src=path(t.audio,'NFC');a.load();
  if(wantPlay)a.play().catch(()=>{});wantPlay=false;
@@ -228,7 +236,16 @@ const setPP=()=>{const p=!a.paused;['#pp','#miniPP'].forEach(s=>{$(s).innerHTML=
 setPP();
 const toggle=()=>{if(cur<0)return;a.paused?a.play().catch(()=>{}):a.pause()};
 $('#pp').onclick=$('#miniPP').onclick=e=>{e.stopPropagation();toggle()};
-$('#stage').onclick=toggle;
+$('#stage').onclick=e=>{if(e.target.closest('#full'))return;toggle()};
+$('#full').onclick=async e=>{
+ e.stopPropagation();const el=$('#stage');
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}
+  else if(el.requestFullscreen)await el.requestFullscreen();
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+  else toast('이 브라우저에서는 이미지 전체 화면을 지원하지 않아요.');
+ }catch(err){toast('전체 화면을 사용할 수 없어요. 브라우저 설정을 확인해 주세요.');}
+};
 $('#miniTxt').onclick=$('#miniImg').onclick=()=>go(cur);
 const step=d=>{const n=cur+d;if(n>=0&&n<TRACKS.length){wantPlay=true;go(n)}else if(d<0)a.currentTime=0};
 $('#prev').onclick=()=>a.currentTime>5?a.currentTime=0:step(-1);
