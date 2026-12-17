@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <title>CCM Playlist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CCM Playlist">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,7 +15,7 @@
 :root{--bg:#fff;--fg:#0f0f0f;--fg2:#606060;--line:#e5e5e5;--chip:#f2f2f2;--chip-h:#e5e5e5;--acc:#0b57d0;--acc-bg:#d3e3fd;--sheet:#fff;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0f0f;--fg:#f1f1f1;--fg2:#aaa;--line:#303030;--chip:#272727;--chip-h:#3f3f3f;--acc:#a8c7fa;--acc-bg:#0842a0;--sheet:#212121;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;background:var(--bg)}
 body{background:var(--bg);color:var(--fg);font:400 14px/1.5 Roboto,"Noto Sans KR",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 svg{width:24px;height:24px;fill:currentColor;flex:none}
@@ -53,7 +52,7 @@ main{max-width:1500px;margin:0 auto}
 .stage.immersive{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;display:grid;place-items:center;background:#000;cursor:default}
 .stage.immersive img{width:100%;height:100%;object-fit:contain}
 .stage.immersive .stage-full{top:calc(12px + env(safe-area-inset-top));right:12px}
-body.immersive-open{overflow:hidden;overscroll-behavior:none}
+html:has(body.immersive-open),body.immersive-open{background:#000!important;color-scheme:dark}body.immersive-open{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;padding:0!important;margin:0!important}body.immersive-open #stage.immersive{background:#000!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100%!important}
 .spin{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.25)}
 .spin i{width:44px;height:44px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
 .buf .spin{display:grid}@keyframes r{to{transform:rotate(360deg)}}
