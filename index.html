@@ -199,12 +199,30 @@ a.volume=.5;volOK=a.volume===.5;a.volume=1;if(!volOK)$('#volBox').style.display=
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
 
 /* 홈 목록 */
-$('#grid').innerHTML=TRACKS.map((t,i)=>`<button class="card" data-i="${i}"><div class="thumb"><img loading="lazy" decoding="async" alt="${t.title}" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><h3>${t.title}</h3></button>`).join('');
+$('#grid').innerHTML=TRACKS.map((t,i)=>`<button class="card" data-i="${i}"><div class="thumb"><img loading="lazy" decoding="async" alt="${t.title}" data-n="${t.img}"><span class="dur" data-duration="${i}">${t.dur?fmt(t.dur):'길이 확인 중'}</span></div><h3>${t.title}</h3></button>`).join('');
+function updateDurationLabel(i){
+ const t=TRACKS[i],label=t.dur?fmt(t.dur):'길이 확인 중';
+ document.querySelectorAll(`[data-duration="${i}"]`).forEach(el=>el.textContent=label);
+}
 function renderList(){
- $('#list').innerHTML=TRACKS.map((t,i)=>`<button class="item ${i===cur?'cur':''}" data-i="${i}"><div class="thumb"><img loading="lazy" alt="" data-n="${t.img}">${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><div><b>${t.title}</b>${i===cur?'<small class="now">재생 중</small>':''}</div></button>`).join('');
+ $('#list').innerHTML=TRACKS.map((t,i)=>`<button class="item ${i===cur?'cur':''}" data-i="${i}"><div class="thumb"><img loading="lazy" decoding="async" alt="" data-n="${t.img}"><span class="dur" data-duration="${i}">${t.dur?fmt(t.dur):'길이 확인 중'}</span></div><div><b>${t.title}</b>${i===cur?'<small class="now">재생 중</small>':''}</div></button>`).join('');
  document.querySelectorAll('#list img').forEach(im=>loadImg(im,im.dataset.n));
 }
 document.querySelectorAll('#grid img').forEach(im=>loadImg(im,im.dataset.n));
+/* 목록에는 파일별 실제 메타데이터 길이를 표시한다. 메타데이터만 읽고 음원 전체를 재생/다운로드하지 않는다. */
+function probeDurations(){
+ TRACKS.forEach((t,i)=>{
+  if(t.dur>0){updateDurationLabel(i);return}
+  const probe=new Audio();probe.preload='metadata';
+  probe.addEventListener('loadedmetadata',()=>{
+   if(isFinite(probe.duration)&&probe.duration>0){t.dur=probe.duration;updateDurationLabel(i)}
+   probe.removeAttribute('src');probe.load();
+  },{once:true});
+  probe.addEventListener('error',()=>{document.querySelectorAll(`[data-duration="${i}"]`).forEach(el=>el.textContent='음원 확인 필요')},{once:true});
+  probe.src=path(t.audio,'NFC');probe.load();
+ });
+}
+
 document.addEventListener('click',e=>{const b=e.target.closest('.card,.item');if(b){wantPlay=true;go(+b.dataset.i)}});
 const go=i=>{location.hash='#/'+TRACKS[i].id};
 
@@ -219,27 +237,39 @@ $('#back').onclick=()=>history.length>1?history.back():(location.hash='');
 
 /* 트랙 불러오기 */
 function load(i){
- cur=i;const t=TRACKS[i];tried=0;
+ cur=i;const t=TRACKS[i];
  root.classList.add('has-track');
  loadImg($('#cover'),t.img);loadImg($('#miniImg'),t.img);
  $('#title').textContent=$('#wtitle').textContent=$('#miniTitle').textContent=t.title;
  $('#meta').textContent='';document.title=t.title+' - '+SITE_TITLE;
- $('#tot').textContent=fmt(t.dur);$('#bar').max=t.dur||1;$('#bar').value=0;paint();
- a.src=path(t.audio,'NFC');a.load();
- if(wantPlay)a.play().catch(()=>{});wantPlay=false;
+ $('#tot').textContent=t.dur?fmt(t.dur):'--:--';$('#bar').max=t.dur||1;$('#bar').value=0;paint();
+ a.pause();a.src=path(t.audio,'NFC');a.load();
+ if(wantPlay)startPlayback();wantPlay=false;
  renderList();setSession();
 }
 a.addEventListener('error',()=>{
  const t=TRACKS[cur];if(!t)return;
- if(!tried){tried=1;a.src=path(t.audio,'NFD');a.load();if(!a.paused||wantPlay)a.play().catch(()=>{});return}
- root.classList.remove('buf');toast(`'${DIR}${t.audio}' 파일을 불러오지 못했어요. 파일이 비어 있거나 이름이 다를 수 있어요.`);
+ root.classList.remove('buf');setPP();
+ const code=a.error&&a.error.code;
+ toast(code===3||code===4?`'${DIR}${t.audio}' 음원 파일이 손상되었거나 재생 가능한 형식이 아니에요.`:`'${DIR}${t.audio}' 음원을 불러오지 못했어요. 네트워크 연결을 확인해 주세요.`);
 });
 
 /* 재생 UI */
 const setPP=()=>{const p=!a.paused;['#pp','#miniPP'].forEach(s=>{$(s).innerHTML=ICON[p?'pause':'play'];$(s).setAttribute('aria-label',p?'일시정지':'재생')});
  if('mediaSession' in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
 setPP();
-const toggle=()=>{if(cur<0)return;a.paused?a.play().catch(()=>{}):a.pause()};
+function startPlayback(){
+ if(cur<0)return;
+ const attempt=a.play();
+ if(attempt&&typeof attempt.catch==='function'){
+  attempt.catch(err=>{
+   setPP();
+   const message=err&&err.name==='NotAllowedError'?'기기에서 재생을 허용하지 않았어요. 재생 버튼을 다시 눌러 주세요.':'음원을 재생하지 못했어요. 잠시 후 다시 시도해 주세요.';
+   toast(message);
+  });
+ }
+}
+const toggle=()=>{if(cur<0)return;if(a.paused)startPlayback();else a.pause()};
 $('#pp').onclick=$('#miniPP').onclick=e=>{e.stopPropagation();toggle()};
 $('#stage').onclick=e=>{if(e.target.closest('#full'))return;toggle()};
 function setImmersive(on){
@@ -261,9 +291,13 @@ $('#prev').onclick=()=>a.currentTime>5?a.currentTime=0:step(-1);
 $('#nextBtn').onclick=()=>step(1);
 const skip=d=>a.currentTime=Math.max(0,Math.min(a.duration||1e9,a.currentTime+d));
 $('#rw').onclick=()=>skip(-10);$('#ff').onclick=()=>skip(10);
-['play','pause'].forEach(ev=>a.addEventListener(ev,setPP));
+['play','playing','pause','ended'].forEach(ev=>a.addEventListener(ev,setPP));
 ['waiting','loadstart','seeking'].forEach(ev=>a.addEventListener(ev,()=>root.classList.add('buf')));
 ['playing','canplay','seeked','error'].forEach(ev=>a.addEventListener(ev,()=>root.classList.remove('buf')));
+a.addEventListener('loadedmetadata',()=>{
+ if(cur<0||!isFinite(a.duration))return;
+ TRACKS[cur].dur=a.duration;$('#tot').textContent=fmt(a.duration);$('#bar').max=Math.floor(a.duration)||1;updateDurationLabel(cur);paint();
+});
 const bar=$('#bar'),paint=()=>bar.style.setProperty('--p',(bar.value/bar.max*100)+'%');
 bar.oninput=()=>{seeking=true;$('#cur').textContent=fmt(bar.value);paint()};
 bar.onchange=()=>{a.currentTime=+bar.value;seeking=false};
@@ -327,6 +361,7 @@ $('#sleepChip').onclick=()=>{
 $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const v=b.dataset.v;v==='eot'?setSleep('eot'):+v?setSleep(+v):(clearSleep(),$('#dlg').close())};
 $('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 
+probeDurations();
 route();
 </script>
 </body>
