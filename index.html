@@ -160,7 +160,6 @@ const DIR = '소스/';   // 이미지와 mp3가 들어있는 폴더 이름
 const TRACKS = [
   {id:1, title:'Genesis 28:15', img:'1.png', audio:'1.mp3', dur:4079},
   {id:2, title:'James 1:2-4',  img:'2.png', audio:'2.mp3', dur:3959},
-  {id:3, title:'Micah 7:8',    img:'3.png', audio:'3.mp3', dur:0},
   {id:4, title:'Jeremiah 31:3', img:'4.png', audio:'4.mp3', dur:0},
   {id:5, title:'Isaiah 46:4', img:'5.png', audio:'5.mp3', dur:0},
   {id:6, title:'Revelation 21:3', img:'6.png', audio:'6.mp3', dur:0},
@@ -211,18 +210,31 @@ function renderList(){
 document.querySelectorAll('#grid img').forEach(im=>loadImg(im,im.dataset.n));
 /* 목록에는 파일별 실제 메타데이터 길이를 표시한다. 메타데이터만 읽고 음원 전체를 재생/다운로드하지 않는다. */
 function probeDurations(){
- TRACKS.forEach((t,i)=>{
-  if(t.dur>0){updateDurationLabel(i);return}
-  const probe=new Audio();probe.preload='metadata';
-  probe.addEventListener('loadedmetadata',()=>{
-   if(isFinite(probe.duration)&&probe.duration>0){t.dur=probe.duration;updateDurationLabel(i)}
+ /* iOS에서 여러 대용량 음원의 메타데이터를 동시에 요청하지 않도록 한 번에 하나씩 확인 */
+ let index=0;
+ const next=()=>{
+  while(index<TRACKS.length&&TRACKS[index].dur>0){updateDurationLabel(index);index++}
+  if(index>=TRACKS.length)return;
+  const i=index++,t=TRACKS[i],probe=new Audio();
+  let finished=false;
+  const finish=()=>{
+   if(finished)return;finished=true;
+   clearTimeout(timer);
    probe.removeAttribute('src');probe.load();
+   next();
+  };
+  const timer=setTimeout(()=>{t.durationError=true;updateDurationLabel(i);finish()},12000);
+  probe.preload='metadata';
+  probe.addEventListener('loadedmetadata',()=>{
+   if(isFinite(probe.duration)&&probe.duration>0){t.dur=probe.duration;t.durationError=false;updateDurationLabel(i)}
+   else{t.durationError=true;updateDurationLabel(i)}
+   finish();
   },{once:true});
-  probe.addEventListener('error',()=>{t.durationError=true;updateDurationLabel(i)},{once:true});
+  probe.addEventListener('error',()=>{t.durationError=true;updateDurationLabel(i);finish()},{once:true});
   probe.src=path(t.audio,'NFC');probe.load();
- });
+ };
+ next();
 }
-
 document.addEventListener('click',e=>{const b=e.target.closest('.card,.item');if(b){wantPlay=true;go(+b.dataset.i)}});
 const go=i=>{
  const nextHash='#/'+TRACKS[i].id;
